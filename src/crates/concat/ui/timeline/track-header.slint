@@ -230,6 +230,15 @@ component Header inherits Rectangle {
         background: Theme.line;
     }
 
+    background: root.track.locked ? Theme.well : Theme.panel;
+
+    Rectangle {
+        x: 0px;
+        width: 2px;
+        height: parent.height;
+        background: root.track.locked ? Theme.fg-dim : Theme.line-strong;
+    }
+
     row := TouchArea {
         HorizontalLayout {
             padding-left: 8px;

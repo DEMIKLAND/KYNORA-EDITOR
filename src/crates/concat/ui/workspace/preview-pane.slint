@@ -1372,7 +1372,7 @@ export component PreviewPane inherits Rectangle {
         // ── the transport ────────────────────────────────────────────────
         Rectangle {
             height: 46px;
-            background: Theme.panel;
+            background: Theme.raised;
 
             Rectangle {
                 x: 0;
@@ -1456,7 +1456,7 @@ export component PreviewPane inherits Rectangle {
                     IconButton {
                         glyph: root.playing ? Glyph.pause : Glyph.play;
                         label: root.playing ? I18n.t("previewPane.pause") : I18n.t("previewPane.play");
-                        icon-size: 16px;
+                        icon-size: 18px;
                         accent: true;
                         clicked => { root.play-toggled(); }
                     }

@@ -197,11 +197,11 @@ component Clip inherits Rectangle {
         || Paint.over-picture(root.item.kind)
         || root.item.kind == ClipKind.sound-layer
         || root.item.kind == ClipKind.shape;
-    property <length> header-h: root.all-strip ? root.height : 17px;
+    property <length> header-h: root.all-strip ? root.height : Math.min(root.height, 19px);
     /// An all-strip clip wears its kind's mark before its name, the way a
     /// look or a title is told from a sound on the lanes at a glance.
     property <bool> marked: root.all-strip;
-    property <length> text-x: root.marked ? 22px : 7px;
+    property <length> text-x: root.marked ? 22px : 8px;
     /// The `fx` chip: a square sized to the strip it sits in, capped so a
     /// tall filter bar wears a rounded square and not a tall pill. A video
     /// header is too short for a square the word fits, so there it keeps

@@ -265,7 +265,7 @@ export component IconButton inherits Rectangle {
     // seen behind it.
     property <brush> tint: root.checked ? Theme.accent
         : (root.lit && root.danger) ? Theme.danger
-        : root.accent ? (root.lit ? Theme.accent-hover : Theme.accent)
+        : root.accent ? Theme.on-accent
         : root.lit ? Theme.fg-hot
         : root.idle;
     property <length> side: 26px;
@@ -312,7 +312,7 @@ export component IconButton inherits Rectangle {
         background: root.checked ? Theme.accent-soft
             : !root.enabled ? Colors.transparent
             : (touch.has-hover && root.danger) ? Theme.danger-soft
-            : (touch.has-hover && root.accent) ? Theme.accent-soft
+            : root.accent ? (touch.pressed ? Theme.accent.darker(0.12) : touch.has-hover ? Theme.accent-hover : Theme.accent)
             : touch.pressed ? Theme.field-active
             : touch.has-hover ? Theme.field
             : Colors.transparent;
