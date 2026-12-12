@@ -170,7 +170,7 @@ export component TitleBar inherits Rectangle {
     callback add-pane(kind: PaneKind);
     callback export-clicked();
 
-    height: 32px;
+    height: 40px;
     // The window's ground, not a panel's: the strip is the frame the panes
     // float in, and it reads as one with the gutters between them.
     background: root.deep ? Theme.launch-page : Theme.page;
@@ -220,9 +220,12 @@ export component TitleBar inherits Rectangle {
         padding-right: root.own-buttons ? 0px : 8px;
         spacing: 2px;
 
-        // No mark and no wordmark: the strip opens on the menus. A window
-        // does not need to say whose it is on every frame, and the launch
-        // screen's heading already carries the name where it means something.
+        // KYNORA modification, 2026-12-12.
+        VerticalLayout {
+            alignment: center;
+            Text { text: "KYNORA"; color: Theme.fg; font-size: 15px; font-weight: 700; }
+        }
+        Rectangle { width: 10px; }
 
         // Each label reports its own position rather than a fixed one: they
         // are sized from their text, so where "View" starts depends on how

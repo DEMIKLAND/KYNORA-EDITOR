@@ -1,0 +1,2 @@
+# KYNORA Editor
+Independent AGPL-3.0-or-later fork of Concat by Jareer Abdullah and contributors. Upstream baseline: 1fe16cc335555518fa70e2954cc6adb39f2d7833. Changes dated 2026-12-12: dark workspace palette and title-bar branding. Original copyright and license retained. Not an official Concat build. No proprietary service code included. Build and visual verification pending. Codec patent and third-party asset review required before distribution.
