@@ -26,7 +26,8 @@ export component Panel inherits Rectangle {
 export component PanelHeader inherits Rectangle {
     in property <string> title;
 
-    height: 42px;
+    height: 44px;
+    background: Theme.raised;
 
     HorizontalLayout {
         padding-left: Theme.pad;
@@ -267,7 +268,7 @@ export component IconButton inherits Rectangle {
         : root.accent ? (root.lit ? Theme.accent-hover : Theme.accent)
         : root.lit ? Theme.fg-hot
         : root.idle;
-    property <length> side: 26px;
+    property <length> side: 30px;
     property <bool> ring;
 
     // Fixed across, free along. A Slint layout start-aligns a fixed-size child
@@ -306,7 +307,9 @@ export component IconButton inherits Rectangle {
         height: root.side;
         border-radius: Theme.r-sm;
         opacity: root.enabled ? 1.0 : 0.4;
-        background: root.checked ? Theme.well
+        border-width: root.checked ? 1px : 0px;
+        border-color: Theme.accent;
+        background: root.checked ? Theme.accent-soft
             : !root.enabled ? Colors.transparent
             : (touch.has-hover && root.danger) ? Theme.danger-soft
             : (touch.has-hover && root.accent) ? Theme.accent-soft

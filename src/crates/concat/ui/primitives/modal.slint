@@ -405,16 +405,16 @@ export component Button inherits Rectangle {
     property <color> danger-wash: Theme.danger-wash;
     property <color> danger-edge: Theme.danger-edge;
 
-    min-height: root.large ? 34px : 28px;
-    max-height: root.large ? 34px : 28px;
+    min-height: root.large ? 38px : 30px;
+    max-height: root.large ? 38px : 30px;
     horizontal-stretch: root.block ? 1 : 0;
     // From the label's *preferred* width, never its actual one: the layout
     // below sizes the label from this button's width, so reading back the
     // result is a loop.
     min-width: root.block ? 0px
-        : root.square ? (root.large ? 34px : 28px)
+        : root.square ? (root.large ? 38px : 30px)
         : text.preferred-width + root.mark + root.gap + (root.large ? 32px : 24px);
-    max-width: root.square ? (root.large ? 34px : 28px) : 100000px;
+    max-width: root.square ? (root.large ? 38px : 30px) : 100000px;
     border-radius: Theme.r;
     opacity: root.enabled ? 1.0 : 0.45;
     border-width: root.ghost ? 0px : 1px;
@@ -422,7 +422,8 @@ export component Button inherits Rectangle {
         : (root.danger && root.lit) ? root.danger-edge
         : root.lit ? Theme.line-strong
         : Theme.line;
-    background: root.primary ? (root.lit ? Theme.accent-hover : Theme.accent)
+    background: root.enabled && touch.pressed ? (root.primary ? Theme.accent.darker(0.12) : Theme.field-active)
+        : root.primary ? (root.lit ? Theme.accent-hover : Theme.accent)
         : root.ghost ? (root.lit ? Theme.field : Colors.transparent)
         : (root.danger && root.lit) ? root.danger-wash
         : root.lit ? Theme.field-hover
