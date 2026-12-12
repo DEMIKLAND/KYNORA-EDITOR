@@ -88,14 +88,16 @@ component LibraryTab inherits Rectangle {
     // box-shadow, so the value step carries the lift alone — which is why this
     // is `field` and not the lighter `field-hover`, whose job is to answer the
     // pointer.
-    background: root.current ? Theme.field : Colors.transparent;
+    background: root.current ? Theme.accent-soft : touch.has-hover ? Theme.field : Colors.transparent;
+    border-width: root.current ? 1px : 0px;
+    border-color: Theme.accent;
 
     animate background { duration: 120ms; easing: cubic-bezier(0.4, 0, 0.2, 1); }
 
     // The mark and the label share one tint, so a chip lights up as one thing
     // under the pointer and not as a glyph that answers and a word that
     // follows.
-    property <brush> tint: (root.current || touch.has-hover) ? Theme.fg : Theme.fg-muted;
+    property <brush> tint: root.current ? Theme.accent : touch.has-hover ? Theme.fg : Theme.fg-muted;
 
     animate tint { duration: 140ms; easing: cubic-bezier(0.4, 0, 0.2, 1); }
 
@@ -116,7 +118,7 @@ component LibraryTab inherits Rectangle {
             alignment: center;
             Icon {
                 glyph: root.glyph;
-                size: 13px;
+                size: 15px;
                 tint: root.tint;
             }
         }
@@ -249,11 +251,20 @@ component CategoryRow inherits Rectangle {
 
     height: 24px;
     border-radius: Theme.r-sm;
-    background: root.current ? Theme.field-active
+    background: root.current ? Theme.accent-soft
         : touch.has-hover ? Theme.field
         : Colors.transparent;
 
     animate background { duration: 100ms; easing: cubic-bezier(0.4, 0, 0.2, 1); }
+
+    if root.current: Rectangle {
+        x: 2px;
+        y: 4px;
+        width: 2px;
+        height: parent.height - 8px;
+        background: Theme.accent;
+        border-radius: 1px;
+    }
 
     HorizontalLayout {
         // Indented past the group heading's chevron, so the rows read as
@@ -265,7 +276,7 @@ component CategoryRow inherits Rectangle {
         Text {
             horizontal-stretch: 1;
             text: root.label;
-            color: root.current ? Theme.fg : Theme.fg-muted;
+            color: root.current ? Theme.fg-hot : Theme.fg-muted;
             font-size: Theme.fs-sm;
             vertical-alignment: center;
             overflow: elide;
@@ -337,9 +348,9 @@ component ImportButton inherits Rectangle {
     // the whole of what "even" means in a dashed line.
     property <length> bite-h: root.pitch-h / 2;
     property <length> bite-v: root.pitch-v / 2;
-    property <brush> ground: (touch.has-hover && !root.busy) ? Theme.field : Theme.panel;
+    property <brush> ground: (touch.has-hover && !root.busy) ? Theme.accent-soft : Theme.well;
 
-    height: 36px;
+    height: 40px;
     border-width: 1px;
     border-radius: Theme.r;
     border-color: (touch.has-hover && !root.busy) ? Theme.accent : Theme.line-strong;
@@ -361,8 +372,8 @@ component ImportButton inherits Rectangle {
             alignment: center;
             Icon {
                 glyph: root.glyph;
-                size: 14px;
-                tint: touch.has-hover ? Theme.fg : Theme.fg-muted;
+                size: 16px;
+                tint: Theme.accent;
             }
         }
 
@@ -970,10 +981,10 @@ component CatalogueCard inherits Rectangle {
                 border-radius: Theme.r;
                 background: root.compact && card.has-hover && root.item.enabled
                     ? Theme.field : Theme.well;
-                border-width: root.auditioning ? 2px : 1px;
+                border-width: root.auditioning || (card.has-hover && root.item.enabled) ? 2px : 1px;
                 border-color: root.auditioning ? Theme.accent
                     : (card.has-hover && root.item.enabled)
-                    ? Theme.line-strong : Theme.line;
+                    ? Theme.accent : Theme.line;
                 clip: true;
 
                 if root.item.art.width > 0: Image {

@@ -1,0 +1,2 @@
+# Library redesign
+Native library tabs, category selection, import control and catalogue hover/selection states changed. Original assets, audition callbacks, apply callbacks and drag payloads retained. Check media import, category counts, search, effects and transition drag, double-click apply, disabled items, narrow dock widths and both themes. Existing artwork is upstream artwork, not newly generated. No runtime or screenshot validation yet.
