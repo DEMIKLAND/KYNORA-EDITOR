@@ -21,9 +21,9 @@ export component Pane inherits Rectangle {
     in property <bool> outlined: false;
 
     background: Theme.panel;
-    border-width: root.outlined ? 1px : 0px;
+    border-width: 1px;
     border-color: Theme.line;
-    border-radius: Theme.r-lg;
+    border-radius: Theme.r;
     // Rounded corners only cut the pane's own fill; the body has to be clipped
     // to them as well or a full-bleed child squares them off again.
     clip: true;
@@ -45,6 +45,7 @@ export component PaneHeader inherits Rectangle {
     // that steps down twice across the top of the window reads as three
     // panels bolted together rather than as one shell.
     height: 52px;
+    background: Theme.raised;
 
     // Hairline on the bottom edge rather than a border on the body, so the
     // line runs the full width of the pane and not the width of the content.
@@ -52,6 +53,15 @@ export component PaneHeader inherits Rectangle {
         y: parent.height - 1px;
         height: 1px;
         background: Theme.line;
+    }
+
+    Rectangle {
+        x: 0px;
+        y: 14px;
+        width: 3px;
+        height: 24px;
+        background: Theme.accent;
+        border-radius: 1px;
     }
 
     HorizontalLayout {

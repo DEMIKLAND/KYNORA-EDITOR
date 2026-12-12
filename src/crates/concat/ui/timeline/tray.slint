@@ -303,8 +303,8 @@ export component TimelineTray inherits Rectangle {
         else if (id == "meters") { root.meters-shown-changed(!root.meters-shown); }
     }
 
-    height: 40px;
-    background: Theme.panel;
+    height: 44px;
+    background: Theme.raised;
 
     Rectangle {
         x: 0;
@@ -317,8 +317,8 @@ export component TimelineTray inherits Rectangle {
     HorizontalLayout {
         padding-left: 8px;
         padding-right: 8px;
-        padding-top: 7px;
-        padding-bottom: 7px;
+        padding-top: 9px;
+        padding-bottom: 9px;
         spacing: 4px;
 
         AddMenu {
