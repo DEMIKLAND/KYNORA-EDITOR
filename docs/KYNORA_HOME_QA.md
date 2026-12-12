@@ -1,0 +1,2 @@
+# Home and inspector
+Primary actions now share the editor accent and pressed state. Home cards use the shared radius scale; decorative news gradients removed, upstream link behavior retained. Greeting carries KYNORA branding. Inspector heading typography tightened. Verify localized long greetings, narrow layouts, project creation, recent projects, CapCut import, settings, and original documentation links. No runtime validation yet.
