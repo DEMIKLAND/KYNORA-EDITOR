@@ -1,0 +1,2 @@
+# Local build
+Original upstream workflows are preserved under upstream-ci/ but not executable by Actions. Only manual self-hosted checks are enabled. Register a runner for this repository with label kynora-build; do not allow untrusted public PR code on the personal runner. Set FFMPEG_DIR to a verified LGPL shared development package; the script rejects GPL/nonfree flags but is not a full license audit. Rust 1.93+, CMake, C++ toolchain and upstream native dependencies required. First check is not an installer build. No paid services or cloud runners.

@@ -1,0 +1,16 @@
+name: KYNORA local editor check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: kynora-local-editor
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: [self-hosted, Windows, X64, kynora-build]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: ./scripts/kynora-build-local.ps1
